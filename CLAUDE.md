@@ -96,6 +96,24 @@ Similarly, the root config must define `script: update_loading_page` if using th
 - Each file is a YAML list of automations; every entry needs a unique `id:` (the script warns if missing).
 - Access: `ssh ha` (`~/.ssh/config`) → HA "Terminal & SSH" add-on at `homeassistant.local` (192.168.1.189). The SSH key has a passphrase -- if ssh fails with `Permission denied (publickey)`, the user must run `ssh-add` in their own terminal.
 - The automation reload needs a long-lived HA token in `~/.config/ha-voice-sync/token` (the add-on's own token can't call the Core API); without it, reload by hand in Developer Tools → YAML → Automations.
+- **Test a command without the device:** `POST /api/conversation/process` with `{"text": "...", "language": "en"}` and the token above returns the spoken reply. Commands that add or check off items change the user's real lists -- only test read-only ones unless asked.
+
+### AnyList commands (`voice_commands/anylist_commands.yaml`)
+
+AnyList lists are to-do entities from HA's **built-in `any_list` integration**, driven with `todo.*` actions (`add_item`, `get_items`, `update_item` with `status: completed` = checked off in AnyList). The old custom `anylist` integration (kevdliu, `anylist.*` actions) is defunct -- don't use it.
+
+| Command | Sentences (`{list_name}` optional) |
+|---|---|
+| Add | `add {item} to (the\|my) [{list_name}] list`, `put {item} on ...` |
+| Read unchecked items | `what's on / what is on / read (the\|my) [{list_name}] list` |
+| Check off | `(remove\|delete) {item} from ...`, `(check\|cross\|take) {item} off ...`, `(check\|cross) off {item} (from\|on) ...` |
+| List the lists | `what lists do I have`, `what are my lists`, `(list\|name\|read) [all] [of] my lists`, ... |
+
+- No list name (or "shopping") = default list `todo.alexa_shopping_list_2` ("Alexa Shopping List"). The other lists are Cabin Shopping List, Hardware, Penzey's, Pittsfield Groceries, Twain Harte Hardware and Twain Harte To Do (entity ids end in `_2`).
+- **Spoken name → entity map** is the `anylist_lists` YAML anchor in the first automation, reused by the others via `*anylist_lists`. Keys are normalized spoken names (lowercase, letters/spaces; the `anylist_resolve` step also fixes STT variants like "Twain Heart", "todo", hyphens). To add a list or alias, add one line there.
+- Each command handles both the default and named-list sentences in **one automation**. Don't split named lists into separate automations: `{list_name}` is a wildcard, so it would also match "the shopping list" and two automations would compete.
+- "List the lists" reads lists from `integration_entities('any_list')`, so new AnyList lists appear there automatically (by friendly name) before they're added to the map.
+- Item cleanup: trailing punctuation and a leading "the/some/a/an" are stripped; added items are capitalized; check-off matches case-insensitively against unchecked items.
 
 ## ESPHome YAML Conventions
 

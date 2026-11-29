@@ -9,6 +9,8 @@ This is an ESPHome development workspace for building touchscreen control panels
 - **Standalone YAML configs** (root level and in the 'pages' subdirectory) -- device-specific configurations being actively developed
 - **`esphome-modular-lvgl-buttons/`** -- a **git submodule** (`agillis/esphome-modular-lvgl-buttons`, pinned at `b1892eb`) providing modular, reusable LVGL UI components for ESP32 touchscreen devices. We cannot push to it, so **never edit files inside it** -- any edit there is lost on clone.
 - **`local/`** -- project-owned copies of library files that needed changes (P4 hardware definition, media player/voice assistant, theme style, loading screen). The root config `!include`s these instead of the submodule versions. To change another library file, copy it into `local/` at the same relative path and repoint its `!include` in the root config.
+- **`voice_commands/`** -- Home Assistant conversation-trigger automations for voice control (see "Voice Commands" below). Git is the source of truth; they are deployed to the HA server.
+- **`scripts/`** -- helper scripts (`ha-voice-sync.sh`)
 - **`tests/`** -- test and experimental configuration files
 - **`secrets.yaml`** -- WiFi credentials and location data (gitignored, never commit)
 
@@ -82,6 +84,18 @@ The `| default()` filter provides fallback values for optional `vars:` parameter
 The `backlight_time.yaml` package calls `script.execute: time_update` every minute and on time sync. The **root config must define this script** to update any time-displaying widgets. See `waveshare-esp32-p4-wifi6-touch-lcd-7b.yaml` for the pattern.
 
 Similarly, the root config must define `script: update_loading_page` if using the loading screen package (`local/pages/loading_480px.yaml`), triggered via `on_boot`.
+
+## Voice Commands (Home Assistant)
+
+`voice_commands/*.yaml` are HA automations (`trigger: platform: conversation`) that handle voice requests from the device. HA loads them from `/root/config/automations/voice_commands/` via `automation: !include_dir_merge_list automations/` (recursive -- anything `.yaml` under `automations/` is loaded).
+
+- **Git is canonical.** Edit locally, commit, then deploy with `scripts/ha-voice-sync.sh push`. Never edit them on the server.
+- `scripts/ha-voice-sync.sh status` -- deployed commit vs. HEAD, and server drift
+- `scripts/ha-voice-sync.sh pull [--apply]` -- diff (or copy) the server's files into `voice_commands/`
+- `push` deploys the committed HEAD only (refuses with uncommitted changes in `voice_commands/`), refuses if the server changed since the last push (`--force` overrides), backs up to `/root/config/voice_commands_backups/` (outside `automations/` so backups aren't loaded), runs `ha core check` with automatic rollback, records the commit in `voice_commands/.deployed-commit`, and reloads automations.
+- Each file is a YAML list of automations; every entry needs a unique `id:` (the script warns if missing).
+- Access: `ssh ha` (`~/.ssh/config`) → HA "Terminal & SSH" add-on at `homeassistant.local` (192.168.1.189). The SSH key has a passphrase -- if ssh fails with `Permission denied (publickey)`, the user must run `ssh-add` in their own terminal.
+- The automation reload needs a long-lived HA token in `~/.config/ha-voice-sync/token` (the add-on's own token can't call the Core API); without it, reload by hand in Developer Tools → YAML → Automations.
 
 ## ESPHome YAML Conventions
 

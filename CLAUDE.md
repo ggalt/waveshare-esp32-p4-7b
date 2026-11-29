@@ -115,6 +115,16 @@ AnyList lists are to-do entities from HA's **built-in `any_list` integration**, 
 - "List the lists" reads lists from `integration_entities('any_list')`, so new AnyList lists appear there automatically (by friendly name) before they're added to the map.
 - Item cleanup: trailing punctuation and a leading "the/some/a/an" are stripped; added items are capitalized; check-off matches case-insensitively against unchecked items.
 
+### Music commands (`music_search.yaml`, `music_streaming.yaml`, `music_playback.yaml`)
+
+Music plays through LMS (server at `input_text.lms_server_ip`, 192.168.1.10:9000) via `squeezebox.call_query` / `call_method`. The player comes from the speaking device: `sensor.<device_name>_player_entity` (e.g. `media_player.picoreplayer_5`, LMS player "Office").
+
+- **Never take LMS's first search hit.** LMS search is substring-based ("Dark Side of the Moon" also returns "Dark Side of the Moon Bounce"). Fetch many results and rank: exact > starts with > contains, on normalized names (lowercase, punctuation stripped, leading "the" ignored), ties to the shortest.
+- **Play album** (`voice_play_album_by_title`) is one automation for "play the album X" and "X by Y" (both sentences can match "X by Y"): artist-filtered search first (whole-word artist match), then the whole phrase as a title, then an exact title by anyone. It replies when nothing is found.
+- **Pandora** (`voice_play_pandora`, Pyrrha plugin, 250 stations) adds a sound-alike fallback (consonant skeleton) because STT misspells artist names ("Bob Sager" → "Bob Seger Radio"). It only plays existing stations.
+- **Debugging voice failures:** the Assist pipeline debug log (websocket `assist_pipeline/pipeline_debug/list` / `get`) shows what STT heard and the reply; automation traces (`trace/list` / `trace/get`, last 5 runs only) show slots and variables. Ask the user to report failures promptly.
+- **Testing without playing:** run an automation's action steps over the websocket `execute_script` command with a stubbed `trigger.slots`, dropping the `call_method` play step and the display-page `select_option`, and return the chosen item with `stop` + `response_variable`. `call_query` only reads.
+
 ## ESPHome YAML Conventions
 
 - **`name:`** under `esphome:` is required and must be **31 characters or fewer** (hostname limit)

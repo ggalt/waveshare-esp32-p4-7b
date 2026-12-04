@@ -5,8 +5,9 @@
 # voice_assistant: block with the one in your main file, so no duplication
 # occurs — the on_timer_* triggers are simply added to your existing setup.
 #
-# When a timer finishes, a local alarm sound plays on the device speaker,
-# repeating every 10 seconds. Between plays the wake word listener restarts
+# When a timer finishes, the device announces it by name ("Your pizza timer
+# has finished"), repeating every 10 seconds. Timers that finish while the
+# alarm is already sounding are added to the announcement. Between plays the wake word listener restarts
 # so the user can say "Alexa, stop" to dismiss the alarm.
 #
 # VOICE COMMANDS (examples):
@@ -16,6 +17,7 @@
 #   "Cancel the pizza timer"
 #   "How much time is left on the pizza timer?"
 #   "Cancel all timers"
+#   "What timers do I have?"               ← custom sentence, custom_sentences/en/timers.yaml
 # =============================================================================
 
 globals:
@@ -23,6 +25,10 @@ globals:
     type: bool
     restore_value: false
     initial_value: "false"
+  # Names of the timers that finished since the alarm started ("" = unnamed).
+  - id: timer_alarm_names
+    type: std::vector<std::string>
+    restore_value: false
 
 script:
   - id: timer_alarm_loop
@@ -44,7 +50,30 @@ script:
                 data:
                   entity_id: tts.piper
                   media_player_entity_id: media_player.waveshare_esp32_p4_wifi6_touch_lcd_7b_media_player
-                  message: "Your timer has finished"
+                  message: !lambda |-
+                    // "Your timer has finished", "Your pizza timer has finished",
+                    // "Your pizza and pasta timers have finished",
+                    // "Your pizza timer and another timer have finished", ...
+                    std::vector<std::string> named;
+                    int unnamed = 0;
+                    for (auto &n : id(timer_alarm_names)) {
+                      if (n.empty()) unnamed++; else named.push_back(n);
+                    }
+                    int total = named.size() + unnamed;
+                    std::string names;
+                    for (size_t i = 0; i < named.size(); i++) {
+                      if (i > 0) names += (i + 1 == named.size()) ? " and " : ", ";
+                      names += named[i];
+                    }
+                    if (total <= 1)
+                      return named.empty() ? std::string("Your timer has finished")
+                                           : "Your " + names + " timer has finished";
+                    if (named.empty())
+                      return "Your " + std::to_string(total) + " timers have finished";
+                    std::string msg = "Your " + names + (named.size() == 1 ? " timer" : " timers");
+                    if (unnamed == 1) msg += " and another timer";
+                    else if (unnamed > 1) msg += " and " + std::to_string(unnamed) + " other timers";
+                    return msg + " have finished";
             # Wait for announcement to start, then finish
             - wait_until:
                 condition:
@@ -75,6 +104,7 @@ script:
           id: timer_alarm_active
           value: "false"
       - script.stop: timer_alarm_loop
+      - lambda: "id(timer_alarm_names).clear();"
 
   # Called from voice_assistant on_start when alarm is active.
   # Runs as a separate coroutine so it can wait for the pipeline to tear
@@ -129,4 +159,20 @@ voice_assistant:
     - logger.log:
         format: "Timer finished: '%s'"
         args: ["timer.name.c_str()"]
+    # Remember the name for the announcement. A new alarm starts a fresh list;
+    # a timer finishing during an alarm joins it. HA usually strips "timer"
+    # from the name, but drop a trailing " timer" in case it doesn't.
+    - lambda: |-
+        if (!id(timer_alarm_active)) id(timer_alarm_names).clear();
+        std::string n = timer.name;
+        while (!n.empty() && isspace((unsigned char) n.back())) n.pop_back();
+        if (n.size() >= 5) {
+          std::string tail = n.substr(n.size() - 5);
+          for (auto &c : tail) c = tolower((unsigned char) c);
+          if (tail == "timer") {
+            n.erase(n.size() - 5);
+            while (!n.empty() && isspace((unsigned char) n.back())) n.pop_back();
+          }
+        }
+        id(timer_alarm_names).push_back(n);
     - script.execute: timer_alarm_loop

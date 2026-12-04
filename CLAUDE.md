@@ -10,6 +10,7 @@ This is an ESPHome development workspace for building touchscreen control panels
 - **`esphome-modular-lvgl-buttons/`** -- a **git submodule** (`agillis/esphome-modular-lvgl-buttons`, pinned at `b1892eb`) providing modular, reusable LVGL UI components for ESP32 touchscreen devices. We cannot push to it, so **never edit files inside it** -- any edit there is lost on clone.
 - **`local/`** -- project-owned copies of library files that needed changes (P4 hardware definition, media player/voice assistant, theme style, loading screen). The root config `!include`s these instead of the submodule versions. To change another library file, copy it into `local/` at the same relative path and repoint its `!include` in the root config.
 - **`voice_commands/`** -- Home Assistant conversation-trigger automations for voice control (see "Voice Commands" below). Git is the source of truth; they are deployed to the HA server.
+- **`custom_sentences/`** -- Assist custom sentences (`<lang>/*.yaml`) that add phrasings to HA's *built-in* intents, deployed alongside `voice_commands/`
 - **`scripts/`** -- helper scripts (`ha-voice-sync.sh`)
 - **`tests/`** -- test and experimental configuration files
 - **`secrets.yaml`** -- WiFi credentials and location data (gitignored, never commit)
@@ -90,13 +91,24 @@ Similarly, the root config must define `script: update_loading_page` if using th
 `voice_commands/*.yaml` are HA automations (`trigger: platform: conversation`) that handle voice requests from the device. HA loads them from `/root/config/automations/voice_commands/` via `automation: !include_dir_merge_list automations/` (recursive -- anything `.yaml` under `automations/` is loaded).
 
 - **Git is canonical.** Edit locally, commit, then deploy with `scripts/ha-voice-sync.sh push`. Never edit them on the server.
+- The script syncs two folders, each with its own marker, backups and reload: `voice_commands/` → `/root/config/automations/voice_commands/` (`automation.reload`) and `custom_sentences/` → `/root/config/custom_sentences/` (`conversation.reload`).
 - `scripts/ha-voice-sync.sh status` -- deployed commit vs. HEAD, and server drift
-- `scripts/ha-voice-sync.sh pull [--apply]` -- diff (or copy) the server's files into `voice_commands/`
-- `push` deploys the committed HEAD only (refuses with uncommitted changes in `voice_commands/`), refuses if the server changed since the last push (`--force` overrides), backs up to `/root/config/voice_commands_backups/` (outside `automations/` so backups aren't loaded), runs `ha core check` with automatic rollback, records the commit in `voice_commands/.deployed-commit`, and reloads automations.
-- Each file is a YAML list of automations; every entry needs a unique `id:` (the script warns if missing).
+- `scripts/ha-voice-sync.sh pull [--apply]` -- diff (or copy) the server's files into the local folders
+- `push` deploys the committed HEAD only (refuses with uncommitted changes in either folder), refuses if the server changed since the last push (`--force` overrides), backs up to `/root/config/<folder>_backups/` (outside `automations/` so backups aren't loaded), runs `ha core check` with automatic rollback, records the commit in `<remote dir>/.deployed-commit`, and reloads.
+- **Automation vs. custom sentence:** a conversation-trigger automation *overrides* any built-in intent its sentence matches, and can't see device-scoped state like voice timers. To add phrasings or change the reply of a built-in intent, use `custom_sentences/` instead.
+- Each `voice_commands/` file is a YAML list of automations; every entry needs a unique `id:` (the script warns if missing).
 - Access: `ssh ha` (`~/.ssh/config`) → HA "Terminal & SSH" add-on at `homeassistant.local` (192.168.1.189). The SSH key has a passphrase -- if ssh fails with `Permission denied (publickey)`, the user must run `ssh-add` in their own terminal.
 - The automation reload needs a long-lived HA token in `~/.config/ha-voice-sync/token` (the add-on's own token can't call the Core API); without it, reload by hand in Developer Tools → YAML → Automations.
 - **Test a command without the device:** `POST /api/conversation/process` with `{"text": "...", "language": "en"}` and the token above returns the spoken reply. Commands that add or check off items change the user's real lists -- only test read-only ones unless asked.
+
+### Voice timers (`timers.yaml`, `custom_sentences/en/timers.yaml`)
+
+Voice timers are HA's **built-in Assist timers** (`HassStartTimer`, `HassCancelTimer`, `HassTimerStatus`, ...), not `timer.*` helper entities. HA keeps them per satellite (in memory -- lost on HA restart) and sends start/update/cancel/finish events to the device that set them; the `voice_assistant: on_timer_*` triggers in `timers.yaml` are what advertise timer support. The alarm announces finished timers by name ("Your pizza and pasta timers have finished") via `tts.speak`, and saying the wake word dismisses it.
+
+- Built-in sentences: "set a [pizza] timer for 5 minutes", "cancel the pizza timer", "cancel all timers", "pause/resume timer", "add 5 minutes to the pizza timer", "timer status", "how much time is left on the pizza timer". Built-in "timer status" only reports the timer that finishes first.
+- `custom_sentences/en/timers.yaml` adds "what timers do I have", "list my timers", "do I have any timers", "how many timers are running", ... to `HassTimerStatus` with a `list_timers` response that names every timer and its time left.
+- Never add a conversation-trigger automation for timer sentences: it would override the built-in intent.
+- **Testing:** `POST /api/conversation/process` with `"device_id"` = the satellite's device (`{{ device_id('assist_satellite.waveshare_esp32_p4_wifi6_touch_lcd_7b_assist_satellite') }}`) runs timer commands as that device. Status queries are read-only; starting a timer will ring on the real device.
 
 ### AnyList commands (`voice_commands/anylist_commands.yaml`)
 

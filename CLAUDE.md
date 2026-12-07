@@ -11,6 +11,7 @@ This is an ESPHome development workspace for building touchscreen control panels
 - **`local/`** -- project-owned copies of library files that needed changes (P4 hardware definition, media player/voice assistant, theme style, loading screen). The root config `!include`s these instead of the submodule versions. To change another library file, copy it into `local/` at the same relative path and repoint its `!include` in the root config.
 - **`voice_commands/`** -- Home Assistant conversation-trigger automations for voice control (see "Voice Commands" below). Git is the source of truth; they are deployed to the HA server.
 - **`custom_sentences/`** -- Assist custom sentences (`<lang>/*.yaml`) that add phrasings to HA's *built-in* intents, deployed alongside `voice_commands/`
+- **`custom_templates/`** -- HA custom Jinja macros (`*.jinja`) imported by the automations (`{% from 'music.jinja' import music_target %}`), deployed to `/config/custom_templates/`
 - **`scripts/`** -- helper scripts (`ha-voice-sync.sh`)
 - **`tests/`** -- test and experimental configuration files
 - **`secrets.yaml`** -- WiFi credentials and location data (gitignored, never commit)
@@ -91,7 +92,7 @@ Similarly, the root config must define `script: update_loading_page` if using th
 `voice_commands/*.yaml` are HA automations (`trigger: platform: conversation`) that handle voice requests from the device. HA loads them from `/root/config/automations/voice_commands/` via `automation: !include_dir_merge_list automations/` (recursive -- anything `.yaml` under `automations/` is loaded).
 
 - **Git is canonical.** Edit locally, commit, then deploy with `scripts/ha-voice-sync.sh push`. Never edit them on the server.
-- The script syncs two folders, each with its own marker, backups and reload: `voice_commands/` → `/root/config/automations/voice_commands/` (`automation.reload`) and `custom_sentences/` → `/root/config/custom_sentences/` (`conversation.reload`).
+- The script syncs three folders, each with its own marker, backups and reload, in this order: `custom_templates/` → `/root/config/custom_templates/` (`homeassistant.reload_custom_templates`), `voice_commands/` → `/root/config/automations/voice_commands/` (`automation.reload`) and `custom_sentences/` → `/root/config/custom_sentences/` (`conversation.reload`).
 - `scripts/ha-voice-sync.sh status` -- deployed commit vs. HEAD, and server drift
 - `scripts/ha-voice-sync.sh pull [--apply]` -- diff (or copy) the server's files into the local folders
 - `push` deploys the committed HEAD only (refuses with uncommitted changes in either folder), refuses if the server changed since the last push (`--force` overrides), backs up to `/root/config/<folder>_backups/` (outside `automations/` so backups aren't loaded), runs `ha core check` with automatic rollback, records the commit in `<remote dir>/.deployed-commit`, and reloads.
@@ -131,13 +132,25 @@ AnyList lists are to-do entities from HA's **built-in `any_list` integration**, 
 
 ### Music commands (`music_search.yaml`, `music_streaming.yaml`, `music_playback.yaml`)
 
-Music plays through LMS (server at `input_text.lms_server_ip`, 192.168.1.10:9000) via `squeezebox.call_query` / `call_method`. The player comes from the speaking device: `sensor.<device_name>_player_entity` (e.g. `media_player.picoreplayer_5`, LMS player "Office").
+Music plays on the **speaking device's music target**, from `music_target(trigger.device_id)` in `custom_templates/music.jinja`. Every music automation starts with `music: "{% from 'music.jinja' import music_target %}{{ music_target(trigger.device_id) }}"` and `player_entity: "{{ music.player }}"`, then branches on `music.backend` where the systems differ.
 
-- **Never take LMS's first search hit.** LMS search is substring-based ("Dark Side of the Moon" also returns "Dark Side of the Moon Bounce"). Fetch many results and rank: exact > starts with > contains, on normalized names (lowercase, punctuation stripped, leading "the" ignored), ties to the shortest.
+| Device (HA device name) | Backend | Player | Screen (`display`) |
+|---|---|---|---|
+| Waveshare ESP32-P4 Touch LCD 7B | `lms` | `sensor.waveshare_esp32_p4_touch_lcd_7b_player_entity` (`media_player.picoreplayer_5`, "Office") | `select.office_waveshare_..._display_page` |
+| Kitchen Echo (HA Voice PE) | `ma` | `media_player.kitchen_echo_2` (Music Assistant, Sendspin) | none |
+
+- **Add a device:** one row in the `devices` map in `music_target` (key = device name lowercased, spaces/hyphens → `_`). An unlisted device that publishes `sensor.<name>_player_entity` is treated as `lms`. With no player, or an unavailable one, `music.error` is a sentence that each automation speaks and stops (`*need_player`).
+- **`lms`** (Lyrion, server `input_text.lms_server_ip` = 192.168.1.10:9000): `squeezebox.call_query` / `call_method`, LMS album ids, favorites radio, Pandora (Pyrrha), LMS mixer volume.
+- **`ma`** (Music Assistant): `music_assistant.search` (needs `config_entry_id` = `music.config_entry`; `response_variable`, results in `.albums` / `.artists` / `.radio` with `uri`, `name`, `artists[].name`) and `music_assistant.play_media` with the `uri`; volume/mute via `media_player.*`; radio searches TuneIn. **No Pandora** in MA -- Pandora and the streaming test reply that they're unavailable. "Show albums" needs the panel's screen (its popup queries LMS), so other devices are told to say "list albums by ...".
+- Transport (skip, pause, stop, resume, current song) is `media_player.*` for both. The panel's Music page is selected only when `music.display` is set (`*show_music_page`).
+- `input_text.last_album_search_ids` (max 255 chars) holds the last numbered album list: LMS ids, or `ma:` + Music Assistant library album numbers (`library://album/<n>`). "Play number N" refuses a list made on the other backend.
+- `music_target` and the pickers return JSON; keep values strings/numbers (a JSON `true`/`null` makes HA keep the result as a plain string).
+- **Fallback:** the LMS-only version is git tag `music-lms-only`. To go back: `git checkout music-lms-only -- voice_commands/music_*.yaml`, commit, push (the unused `custom_templates/music.jinja` can stay).
+- **Never take the first search hit** (LMS or MA). Both searches are substring-based ("Dark Side of the Moon" also returns "Dark Side of the Moon Bounce"). Fetch many results and rank with `pick_album` / `pick_artist` in `music.jinja` (they read both result shapes): exact > starts with > contains, on normalized names (lowercase, punctuation stripped, leading "the" ignored), ties to the shortest.
 - **Play album** (`voice_play_album_by_title`) is one automation for "play the album X" and "X by Y" (both sentences can match "X by Y"): artist-filtered search first (whole-word artist match), then the whole phrase as a title, then an exact title by anyone. It replies when nothing is found.
 - **Pandora** (`voice_play_pandora`, Pyrrha plugin, 250 stations) adds a sound-alike fallback (consonant skeleton) because STT misspells artist names ("Bob Sager" → "Bob Seger Radio"). It only plays existing stations.
 - **Debugging voice failures:** the Assist pipeline debug log (websocket `assist_pipeline/pipeline_debug/list` / `get`) shows what STT heard and the reply; automation traces (`trace/list` / `trace/get`, last 5 runs only) show slots and variables. Ask the user to report failures promptly.
-- **Testing without playing:** run an automation's action steps over the websocket `execute_script` command with a stubbed `trigger.slots`, dropping the `call_method` play step and the display-page `select_option`, and return the chosen item with `stop` + `response_variable`. `call_query` only reads.
+- **Testing without playing:** run an automation's action steps over the websocket `execute_script` command with a stubbed `trigger.slots` and `trigger.device_id` (picks the backend), dropping the play step (`call_method` / `music_assistant.play_media`) and the display-page `select_option`, and return the chosen item with `stop` + `response_variable`. `call_query` and `music_assistant.search` only read.
 
 ## ESPHome YAML Conventions
 

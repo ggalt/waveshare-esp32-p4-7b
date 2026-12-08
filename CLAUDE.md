@@ -137,7 +137,7 @@ Music plays on the **speaking device's music target**, from `music_target(trigge
 | Device (HA device name) | Backend | Player | Screen (`display`) |
 |---|---|---|---|
 | Waveshare ESP32-P4 Touch LCD 7B | `lms` | `sensor.waveshare_esp32_p4_touch_lcd_7b_player_entity` (`media_player.picoreplayer_5`, "Office") | `select.office_waveshare_..._display_page` |
-| Kitchen Echo (HA Voice PE) | `ma` | `media_player.kitchen_echo_2` (Music Assistant, Sendspin) | none |
+| Kitchen Echo (HA Voice PE) | `ma` | `media_player.kitchen_echo` (Music Assistant, Sendspin) | none |
 
 - **Add a device:** one row in the `devices` map in `music_target` (key = device name lowercased, spaces/hyphens → `_`). An unlisted device that publishes `sensor.<name>_player_entity` is treated as `lms`. With no player, or an unavailable one, `music.error` is a sentence that each automation speaks and stops (`*need_player`).
 - **`lms`** (Lyrion, server `input_text.lms_server_ip` = 192.168.1.10:9000): `squeezebox.call_query` / `call_method`, LMS album ids, favorites radio, Pandora (Pyrrha), LMS mixer volume.

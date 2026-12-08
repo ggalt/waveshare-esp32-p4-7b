@@ -12,7 +12,7 @@ This is an ESPHome development workspace for building touchscreen control panels
 - **`voice_commands/`** -- Home Assistant conversation-trigger automations for voice control (see "Voice Commands" below). Git is the source of truth; they are deployed to the HA server.
 - **`custom_sentences/`** -- Assist custom sentences (`<lang>/*.yaml`) that add phrasings to HA's *built-in* intents, deployed alongside `voice_commands/`
 - **`custom_templates/`** -- HA custom Jinja macros (`*.jinja`) imported by the automations (`{% from 'music.jinja' import music_target %}`), deployed to `/config/custom_templates/`
-- **`scripts/`** -- helper scripts (`ha-voice-sync.sh`)
+- **`scripts/`** -- helper scripts (`ha-voice-sync.sh`; `fix-album-tags.py` fixes ALBUMARTIST/album-title tags in the MP3 library, see its docstring)
 - **`tests/`** -- test and experimental configuration files
 - **`secrets.yaml`** -- WiFi credentials and location data (gitignored, never commit)
 

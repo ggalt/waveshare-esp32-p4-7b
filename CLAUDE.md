@@ -38,7 +38,7 @@ esphome logs <file>.yaml
 esphome clean <file>.yaml
 ```
 
-All commands run from the project directory (`/home/esp32Dev/espHomeProjects/waveshare-esp32-p4-7b/`). ESPHome is installed in a virtualenv at `/home/esp32Dev/esphome-venv/`. The installed version is 2026.10.2; the minimum supported is 2026.7.0 (new `image:` platform format). `micro_wake_word` uses the built-in ESPHome component (the old local override in `components/` was removed -- upstream already uses an 8192-byte inference stack on the P4).
+All commands run from the project directory (`/home/esp32Dev/HAProjects/waveshare-esp32-p4-7b/`). ESPHome is installed in a virtualenv at `/home/esp32Dev/esphome-venv/`. The installed version is 2026.10.2; the minimum supported is 2026.7.0 (new `image:` platform format). `micro_wake_word` uses the built-in ESPHome component (the old local override in `components/` was removed -- upstream already uses an 8192-byte inference stack on the P4).
 
 **Validation workflow:** Always run `esphome config <file>.yaml` before `esphome run` to catch YAML errors quickly. The `config` command outputs the fully merged/resolved configuration, making it useful for debugging package composition issues.
 

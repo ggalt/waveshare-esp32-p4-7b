@@ -11,6 +11,7 @@ This is an ESPHome development workspace for building touchscreen control panels
 - **`local/`** -- project-owned copies of library files that needed changes (P4 hardware definition, media player/voice assistant, theme style, loading screen). The root config `!include`s these instead of the submodule versions. To change another library file, copy it into `local/` at the same relative path and repoint its `!include` in the root config.
 - **`tests/`** -- test and experimental configuration files
 - **`secrets.yaml`** -- WiFi credentials and location data (gitignored, never commit)
+- **`scripts/check-secrets.sh`** -- pre-commit hook (`.githooks/`, enabled by `setup.sh`) that refuses staged secrets, private IPs and `secrets.yaml`. Shared with HAConfigs and voice-assistant-llm; keep the three copies identical
 
 ## Common Commands
 

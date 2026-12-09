@@ -12,12 +12,14 @@ This is a personal project, set up for the way I work and it may not work for yo
 ```
 git clone --recurse-submodules https://github.com/ggalt/waveshare-esp32-p4-7b.git
 cd waveshare-esp32-p4-7b
-./setup.sh          # creates ~/esphome-venv and installs ESPHome
+./setup.sh          # creates ~/esphome-venv, installs ESPHome, enables the pre-commit check
 source ~/esphome-venv/bin/activate
 esphome run waveshare-esp32-p4-wifi6-touch-lcd-7b.yaml
 ```
 
 The few library files that needed device-specific changes (display rotation, touch mirroring, theme handling, boot screen) are kept as copies in `local/` rather than modified inside the submodule, so the submodule stays identical to upstream.
+
+`setup.sh` also turns on a pre-commit check (`scripts/check-secrets.sh`, via `git config core.hooksPath .githooks`) that refuses commits containing API keys, tokens, private IP addresses or `secrets.yaml`. Keep those in `secrets.yaml` and use `!secret`. To check the whole tree: `scripts/check-secrets.sh --all`.
 
 The device also exposes **Day Colors Start / Night Colors Start** (Sunrise, Sunset, or Scheduled Time) and **Day/Night Colors Time** as configuration entities in Home Assistant, to control when the display switches between its day and night color schemes.
 

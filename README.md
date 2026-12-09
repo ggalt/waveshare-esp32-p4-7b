@@ -53,3 +53,12 @@ The Home Assistant voice commands I use with this device (music, Pandora, radio,
 The STL files will allow you to print a stand for the screen and place the accompanying speaker somewhere that it can provide feedback.  The faceplace uses two M3 threaded inserts, and the speaker holder uses four M2.5 threaded inserts.  I also used a 90° USB-C adapter to turn the USB-C power outlet of the board so that it is pointing backward.  [This USB-C adapter](https://www.amazon.com/dp/B0BDY2ZBRP) is the one I used, but others might work.
 
 [Here is a link to a video of the device in action.](https://youtu.be/p0bto6TRb30)
+
+## License
+
+MIT; see [LICENSE](LICENSE). That covers this repo's own files. These keep their own terms:
+
+- `esphome-modular-lvgl-buttons/` is a git submodule, [agillis/esphome-modular-lvgl-buttons](https://github.com/agillis/esphome-modular-lvgl-buttons), under its own MIT license.
+- The moon phase images are generated (`pages/images/Moon/generate_phases.py`) from NASA's [PIA00405](https://photojournal.jpl.nasa.gov/catalog/PIA00405), which is public domain.
+- `sounds/freesound_community-ding-47489.mp3` is from Pixabay (freesound_community), under the [Pixabay Content License](https://pixabay.com/service/license-summary/).
+- `sounds/timer_alarm.mp3` is a third-party sound and keeps its original license.

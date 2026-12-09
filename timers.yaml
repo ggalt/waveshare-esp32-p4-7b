@@ -17,7 +17,7 @@
 #   "Cancel the pizza timer"
 #   "How much time is left on the pizza timer?"
 #   "Cancel all timers"
-#   "What timers do I have?"               ← custom sentence, custom_sentences/en/timers.yaml
+#   "What timers do I have?"               ← custom sentence, custom_sentences/en/timers.yaml in HAConfigs
 # =============================================================================
 
 # Voice for the alarm's tts.speak calls. Keep in step with the device's Assist

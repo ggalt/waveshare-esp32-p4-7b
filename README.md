@@ -47,18 +47,7 @@ player_entity: "[media_player.picoreplayer]"   # entity name for associated play
 lms_server: "[http://192.168.XXX.XXX:9000]"
 ```
 
-I have included the voice commands that I use in conjunction with this device.  You may not which to used them, but they should give you a starting point for setting up similar commands.
-
-The voice commands and player need a few HA helpers.  There are 4 that are used:
-
-| Name | Entity ID | Type | Size | 
-| --- | --- | --- | --- |
-| Album Search Trigger | input_text.album_search_trigger | input text | 255 |
-| last_album_search_ids | input_text.last_album_search_ids | input text | 255 |
-| last_music_search_artist | input_text.last_music_search_artist | input text | 255 |
-| lms_server_ip | input_text.lms_server_ip | input text | 100 |
-
-All should be exposed to the voice assistants.
+The Home Assistant voice commands I use with this device (music, Pandora, radio, lists, timers) and the helpers they need are in a separate repo: [ggalt/HAConfigs](https://github.com/ggalt/HAConfigs). You may not wish to use them as they are, but they should give you a starting point for similar commands.
 
 
 The STL files will allow you to print a stand for the screen and place the accompanying speaker somewhere that it can provide feedback.  The faceplace uses two M3 threaded inserts, and the speaker holder uses four M2.5 threaded inserts.  I also used a 90° USB-C adapter to turn the USB-C power outlet of the board so that it is pointing backward.  [This USB-C adapter](https://www.amazon.com/dp/B0BDY2ZBRP) is the one I used, but others might work.

@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Generate moon phase images at multiple resolutions.
 
-Output is grayscale + alpha (LA mode) PNG.  ESPHome's GRAYSCALE image type
-with transparency: alpha_channel renders these correctly on RGB565 displays
-without the green-tint artefact that photographic RGB565 images can exhibit.
+Output is RGBA PNG with R=G=B=luminance (true grayscale), used as rgb565 +
+alpha_channel in moon_phase.yaml: equal channels avoid the green tint of
+photographic RGB565 images, and LVGL here doesn't render GRAYSCALE images.
+
+The unlit part of the moon is the photo dimmed to DARK_SIDE_BRIGHTNESS
+(0.4 = 60% black), so its features still show through; 0.0 = solid black.
 """
 
 import os
@@ -14,6 +17,9 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(SCRIPT_DIR, "PIA00405~large.jpg")
 BASE = SCRIPT_DIR
 SIZES = [100, 200, 400]
+
+# Brightness of the unlit part: 0.0 = black, 1.0 = as bright as the lit part.
+DARK_SIDE_BRIGHTNESS = 0.4
 
 # Moon phases defined by illumination fraction and which side is lit.
 # Convention (Northern Hemisphere view):
@@ -106,7 +112,8 @@ def generate_all():
             disk = (np.sqrt(cx ** 2 + cy ** 2) <= r).astype(np.float32)
 
             # Build RGBA output with R=G=B=luminance
-            lum = (mask * moon_arr).astype(np.uint8)
+            shade = mask + (1.0 - mask) * DARK_SIDE_BRIGHTNESS
+            lum = (shade * moon_arr).astype(np.uint8)
             alpha = (disk * 255).astype(np.uint8)
             out = np.zeros((size, size, 4), dtype=np.uint8)
             out[:, :, 0] = lum

@@ -191,8 +191,8 @@ script:
           lv_obj_set_style_bg_color(id(lms_volume_slider), col(p.accent), LV_PART_KNOB);
           lv_obj_set_style_bg_color(id(lms_art_container), col(p.card), LV_PART_MAIN);
           lv_obj_set_style_text_color(id(lms_art_placeholder), col(p.text2), LV_PART_MAIN);
-          lv_obj_set_style_bg_color(id(lms_btn_shuffle), col(p.pill), LV_PART_MAIN);
-          lv_obj_set_style_bg_color(id(lms_btn_repeat), col(p.pill), LV_PART_MAIN);
+          style_toggle_button(id(lms_btn_shuffle), id(lms_shuffle_icon_label), id(lms_shuffle_mode) > 0);
+          style_toggle_button(id(lms_btn_repeat), id(lms_repeat_icon_label), id(lms_repeat_mode) > 0);
 
           // --- Album search popup ---
           lv_obj_set_style_bg_color(id(album_search_card), col(p.card), LV_PART_MAIN);

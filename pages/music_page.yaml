@@ -81,10 +81,17 @@ lvgl:
                               src: lms_album_art
                               align: CENTER
                               hidden: true
-                    # Track info (title, artist, album)
+                    # Track info (title, artist, album) in a card matching
+                    # the album art's height, out to the controls' right edge
                     - obj:
+                        styles: card_style
                         height: 200
                         flex_grow: 1
+                        pad_left: 24
+                        pad_right: 24
+                        pad_top: 16
+                        pad_bottom: 16
+                        scrollable: false
                         layout:
                           type: FLEX
                           flex_flow: COLUMN
@@ -158,15 +165,16 @@ lvgl:
                     flex_flow: ROW
                     flex_align_main: CENTER
                     flex_align_cross: CENTER
-                    pad_column: 40
+                    pad_column: 32
                   widgets:
                     # Shuffle button
                     - button:
                         id: lms_btn_shuffle
-                        width: 56
-                        height: 56
-                        radius: 28
-                        bg_opa: TRANSP
+                        styles: card_style
+                        width: 64
+                        height: 64
+                        radius: 18
+                        shadow_width: 0
                         on_click:
                           - script.execute: lms_toggle_shuffle
                         widgets:
@@ -179,9 +187,11 @@ lvgl:
                     # Previous button
                     - button:
                         id: lms_btn_prev
-                        width: 56
-                        height: 56
-                        bg_opa: TRANSP
+                        styles: card_style
+                        width: 64
+                        height: 64
+                        radius: 18
+                        shadow_width: 0
                         on_click:
                           - script.execute: lms_skip_previous
                         widgets:
@@ -210,9 +220,11 @@ lvgl:
                     # Next button
                     - button:
                         id: lms_btn_next
-                        width: 56
-                        height: 56
-                        bg_opa: TRANSP
+                        styles: card_style
+                        width: 64
+                        height: 64
+                        radius: 18
+                        shadow_width: 0
                         on_click:
                           - script.execute: lms_skip_next
                         widgets:
@@ -225,10 +237,11 @@ lvgl:
                     # Repeat button
                     - button:
                         id: lms_btn_repeat
-                        width: 56
-                        height: 56
-                        radius: 28
-                        bg_opa: TRANSP
+                        styles: card_style
+                        width: 64
+                        height: 64
+                        radius: 18
+                        shadow_width: 0
                         on_click:
                           - script.execute: lms_toggle_repeat
                         widgets:

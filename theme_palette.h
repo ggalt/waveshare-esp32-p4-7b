@@ -198,4 +198,16 @@ inline void style_tab_bar(lv_obj_t *tabview) {
   }
 }
 
+// Music page toggle buttons (shuffle, repeat) sit on card_style. Active =
+// pill fill with on_pill icon; inactive = drop the local fill so the card
+// color shows, with a text2 icon.
+inline void style_toggle_button(lv_obj_t *btn, lv_obj_t *icon, bool active) {
+  if (active) {
+    lv_obj_set_style_bg_color(btn, col(pal().pill), LV_PART_MAIN);
+  } else {
+    lv_obj_remove_local_style_prop(btn, LV_STYLE_BG_COLOR, LV_PART_MAIN);
+  }
+  lv_obj_set_style_text_color(icon, col(active ? pal().on_pill : pal().text2), LV_PART_MAIN);
+}
+
 }  // namespace panel_theme

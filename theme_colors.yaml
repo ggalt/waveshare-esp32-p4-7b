@@ -147,24 +147,24 @@ script:
           lv_obj_set_style_bg_color(id(page_dot_1), col(p.track), LV_PART_MAIN);
           lv_obj_set_style_bg_color(id(page_dot_2), col(p.track), LV_PART_MAIN);
 
-          // --- Weather icons: tint by kind of weather ---
-          // Icons not yet set from Home Assistant get the neutral tint.
-          lv_obj_t* weather_icons[] = {
-            id(weather_condition_icon), id(wp_weather_condition_icon),
-            id(forecast_icon_0), id(forecast_icon_1), id(forecast_icon_2),
-            id(forecast_icon_3), id(forecast_icon_4), id(forecast_icon_5),
-            id(hourly_icon_0), id(hourly_icon_1), id(hourly_icon_2), id(hourly_icon_3),
-            id(hourly_icon_4), id(hourly_icon_5), id(hourly_icon_6), id(hourly_icon_7),
-            id(hourly_icon_8), id(hourly_icon_9), id(hourly_icon_10), id(hourly_icon_11),
-            id(hourly_icon_12), id(hourly_icon_13), id(hourly_icon_14), id(hourly_icon_15),
-            id(hourly_icon_16), id(hourly_icon_17), id(hourly_icon_18), id(hourly_icon_19),
-            id(hourly_icon_20), id(hourly_icon_21), id(hourly_icon_22), id(hourly_icon_23)
+          // --- Weather icons: swap to this theme's set (Night = dark set in red) ---
+          // Icons not yet set from Home Assistant show "not available".
+          struct { lv_obj_t* obj; int size; } weather_icons[] = {
+            {id(weather_condition_icon), 100}, {id(wp_weather_condition_icon), 100},
+            {id(forecast_icon_0), 80}, {id(forecast_icon_1), 80}, {id(forecast_icon_2), 80},
+            {id(forecast_icon_3), 80}, {id(forecast_icon_4), 80}, {id(forecast_icon_5), 80},
+            {id(hourly_icon_0), 40}, {id(hourly_icon_1), 40}, {id(hourly_icon_2), 40}, {id(hourly_icon_3), 40},
+            {id(hourly_icon_4), 40}, {id(hourly_icon_5), 40}, {id(hourly_icon_6), 40}, {id(hourly_icon_7), 40},
+            {id(hourly_icon_8), 40}, {id(hourly_icon_9), 40}, {id(hourly_icon_10), 40}, {id(hourly_icon_11), 40},
+            {id(hourly_icon_12), 40}, {id(hourly_icon_13), 40}, {id(hourly_icon_14), 40}, {id(hourly_icon_15), 40},
+            {id(hourly_icon_16), 40}, {id(hourly_icon_17), 40}, {id(hourly_icon_18), 40}, {id(hourly_icon_19), 40},
+            {id(hourly_icon_20), 40}, {id(hourly_icon_21), 40}, {id(hourly_icon_22), 40}, {id(hourly_icon_23), 40}
           };
-          for (auto* icon : weather_icons) {
-            if (icon_conditions().count(icon) == 0)
-              tint_weather_icon(icon, "unknown");
+          for (auto &w : weather_icons) {
+            if (shown_icons().count(w.obj) == 0)
+              set_weather_icon(w.obj, "unknown", w.size);
           }
-          retint_weather_icons();
+          refresh_weather_icons();
 
           // --- Weather page: hi/lo (high in warm), forecast card + tab pills ---
           render_hilo(id(wp_hilo_label));

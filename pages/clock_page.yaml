@@ -36,7 +36,7 @@ lvgl:
             align: TOP_LEFT
             x: 20
             y: 20
-            src: unknown_100
+            src: wx_na_100_d
         # Moon phase - top center
         - image:
             id: moon_phase_icon

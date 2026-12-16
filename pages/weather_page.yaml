@@ -49,7 +49,7 @@ lvgl:
                         widgets:
                           - image:
                               id: wp_weather_condition_icon
-                              src: unknown_100
+                              src: wx_na_100_d
                           - label:
                               id: wp_condition_label
                               text_font: nunito_36
@@ -207,7 +207,7 @@ lvgl:
                                         text: "--"
                                     - image:
                                         id: forecast_icon_0
-                                        src: unknown_80
+                                        src: wx_na_80_d
                                     - label:
                                         id: forecast_hi_0
                                         text_font: nunito_20
@@ -237,7 +237,7 @@ lvgl:
                                         text: "--"
                                     - image:
                                         id: forecast_icon_1
-                                        src: unknown_80
+                                        src: wx_na_80_d
                                     - label:
                                         id: forecast_hi_1
                                         text_font: nunito_20
@@ -267,7 +267,7 @@ lvgl:
                                         text: "--"
                                     - image:
                                         id: forecast_icon_2
-                                        src: unknown_80
+                                        src: wx_na_80_d
                                     - label:
                                         id: forecast_hi_2
                                         text_font: nunito_20
@@ -297,7 +297,7 @@ lvgl:
                                         text: "--"
                                     - image:
                                         id: forecast_icon_3
-                                        src: unknown_80
+                                        src: wx_na_80_d
                                     - label:
                                         id: forecast_hi_3
                                         text_font: nunito_20
@@ -327,7 +327,7 @@ lvgl:
                                         text: "--"
                                     - image:
                                         id: forecast_icon_4
-                                        src: unknown_80
+                                        src: wx_na_80_d
                                     - label:
                                         id: forecast_hi_4
                                         text_font: nunito_20
@@ -357,7 +357,7 @@ lvgl:
                                         text: "--"
                                     - image:
                                         id: forecast_icon_5
-                                        src: unknown_80
+                                        src: wx_na_80_d
                                     - label:
                                         id: forecast_hi_5
                                         text_font: nunito_20
@@ -400,7 +400,7 @@ lvgl:
                                         text: ""
                                     - image:
                                         id: hourly_icon_0
-                                        src: unknown_40
+                                        src: wx_na_40_d
                                     - label:
                                         id: hourly_temp_0
                                         text_font: nunito_20
@@ -424,7 +424,7 @@ lvgl:
                                         text: ""
                                     - image:
                                         id: hourly_icon_1
-                                        src: unknown_40
+                                        src: wx_na_40_d
                                     - label:
                                         id: hourly_temp_1
                                         text_font: nunito_20
@@ -448,7 +448,7 @@ lvgl:
                                         text: ""
                                     - image:
                                         id: hourly_icon_2
-                                        src: unknown_40
+                                        src: wx_na_40_d
                                     - label:
                                         id: hourly_temp_2
                                         text_font: nunito_20
@@ -472,7 +472,7 @@ lvgl:
                                         text: ""
                                     - image:
                                         id: hourly_icon_3
-                                        src: unknown_40
+                                        src: wx_na_40_d
                                     - label:
                                         id: hourly_temp_3
                                         text_font: nunito_20
@@ -496,7 +496,7 @@ lvgl:
                                         text: ""
                                     - image:
                                         id: hourly_icon_4
-                                        src: unknown_40
+                                        src: wx_na_40_d
                                     - label:
                                         id: hourly_temp_4
                                         text_font: nunito_20
@@ -520,7 +520,7 @@ lvgl:
                                         text: ""
                                     - image:
                                         id: hourly_icon_5
-                                        src: unknown_40
+                                        src: wx_na_40_d
                                     - label:
                                         id: hourly_temp_5
                                         text_font: nunito_20
@@ -544,7 +544,7 @@ lvgl:
                                         text: ""
                                     - image:
                                         id: hourly_icon_6
-                                        src: unknown_40
+                                        src: wx_na_40_d
                                     - label:
                                         id: hourly_temp_6
                                         text_font: nunito_20
@@ -568,7 +568,7 @@ lvgl:
                                         text: ""
                                     - image:
                                         id: hourly_icon_7
-                                        src: unknown_40
+                                        src: wx_na_40_d
                                     - label:
                                         id: hourly_temp_7
                                         text_font: nunito_20
@@ -592,7 +592,7 @@ lvgl:
                                         text: ""
                                     - image:
                                         id: hourly_icon_8
-                                        src: unknown_40
+                                        src: wx_na_40_d
                                     - label:
                                         id: hourly_temp_8
                                         text_font: nunito_20
@@ -616,7 +616,7 @@ lvgl:
                                         text: ""
                                     - image:
                                         id: hourly_icon_9
-                                        src: unknown_40
+                                        src: wx_na_40_d
                                     - label:
                                         id: hourly_temp_9
                                         text_font: nunito_20
@@ -640,7 +640,7 @@ lvgl:
                                         text: ""
                                     - image:
                                         id: hourly_icon_10
-                                        src: unknown_40
+                                        src: wx_na_40_d
                                     - label:
                                         id: hourly_temp_10
                                         text_font: nunito_20
@@ -664,7 +664,7 @@ lvgl:
                                         text: ""
                                     - image:
                                         id: hourly_icon_11
-                                        src: unknown_40
+                                        src: wx_na_40_d
                                     - label:
                                         id: hourly_temp_11
                                         text_font: nunito_20
@@ -688,7 +688,7 @@ lvgl:
                                         text: ""
                                     - image:
                                         id: hourly_icon_12
-                                        src: unknown_40
+                                        src: wx_na_40_d
                                     - label:
                                         id: hourly_temp_12
                                         text_font: nunito_20
@@ -712,7 +712,7 @@ lvgl:
                                         text: ""
                                     - image:
                                         id: hourly_icon_13
-                                        src: unknown_40
+                                        src: wx_na_40_d
                                     - label:
                                         id: hourly_temp_13
                                         text_font: nunito_20
@@ -736,7 +736,7 @@ lvgl:
                                         text: ""
                                     - image:
                                         id: hourly_icon_14
-                                        src: unknown_40
+                                        src: wx_na_40_d
                                     - label:
                                         id: hourly_temp_14
                                         text_font: nunito_20
@@ -760,7 +760,7 @@ lvgl:
                                         text: ""
                                     - image:
                                         id: hourly_icon_15
-                                        src: unknown_40
+                                        src: wx_na_40_d
                                     - label:
                                         id: hourly_temp_15
                                         text_font: nunito_20
@@ -784,7 +784,7 @@ lvgl:
                                         text: ""
                                     - image:
                                         id: hourly_icon_16
-                                        src: unknown_40
+                                        src: wx_na_40_d
                                     - label:
                                         id: hourly_temp_16
                                         text_font: nunito_20
@@ -808,7 +808,7 @@ lvgl:
                                         text: ""
                                     - image:
                                         id: hourly_icon_17
-                                        src: unknown_40
+                                        src: wx_na_40_d
                                     - label:
                                         id: hourly_temp_17
                                         text_font: nunito_20
@@ -832,7 +832,7 @@ lvgl:
                                         text: ""
                                     - image:
                                         id: hourly_icon_18
-                                        src: unknown_40
+                                        src: wx_na_40_d
                                     - label:
                                         id: hourly_temp_18
                                         text_font: nunito_20
@@ -856,7 +856,7 @@ lvgl:
                                         text: ""
                                     - image:
                                         id: hourly_icon_19
-                                        src: unknown_40
+                                        src: wx_na_40_d
                                     - label:
                                         id: hourly_temp_19
                                         text_font: nunito_20
@@ -880,7 +880,7 @@ lvgl:
                                         text: ""
                                     - image:
                                         id: hourly_icon_20
-                                        src: unknown_40
+                                        src: wx_na_40_d
                                     - label:
                                         id: hourly_temp_20
                                         text_font: nunito_20
@@ -904,7 +904,7 @@ lvgl:
                                         text: ""
                                     - image:
                                         id: hourly_icon_21
-                                        src: unknown_40
+                                        src: wx_na_40_d
                                     - label:
                                         id: hourly_temp_21
                                         text_font: nunito_20
@@ -928,7 +928,7 @@ lvgl:
                                         text: ""
                                     - image:
                                         id: hourly_icon_22
-                                        src: unknown_40
+                                        src: wx_na_40_d
                                     - label:
                                         id: hourly_temp_22
                                         text_font: nunito_20
@@ -952,7 +952,7 @@ lvgl:
                                         text: ""
                                     - image:
                                         id: hourly_icon_23
-                                        src: unknown_40
+                                        src: wx_na_40_d
                                     - label:
                                         id: hourly_temp_23
                                         text_font: nunito_20

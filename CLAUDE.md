@@ -150,6 +150,10 @@ image:
   - **Do NOT use `grayscale:` type** -- LVGL on this device does not render GRAYSCALE images (they appear invisible).
   - See `pages/images/Moon/generate_phases.py` for the conversion pattern.
 
+- **Weather icons:** Meteocons "flat" (MIT, originals in `pages/images/weather/meteocons-flat/`). `pages/images/weather/generate_icons.py` writes recolored `dark/` and `light/` sets and the generated `weather_icons.yaml` (84 images: 14 icons x 2 themes x 100/80/40 px). Set icons only through `panel_theme::set_weather_icon(obj, ha_condition, size)` in `theme_palette.h`, which picks the theme's set and re-draws on theme change (Night recolors the dark set red).
+
+- **Theme colors:** all palette colors live in `theme_palette.h` (Dark, Light, Night tables of Material-style roles); `apply_palette` in `theme_colors.yaml` pushes them to styles and widgets.
+
 - **Online/dynamic JPEG images (e.g., album art):** Use the `online_image` platform of `image:` with `type: RGB565` and `byte_order: little_endian`.
   ```yaml
   image:

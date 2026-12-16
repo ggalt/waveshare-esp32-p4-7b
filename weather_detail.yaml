@@ -104,24 +104,7 @@ script:
   - id: update_wp_condition_icon
     then:
       - lambda: |-
-          std::string c = id(wp_weather_condition).state;
-          if (c == "clear-night") lv_img_set_src(id(wp_weather_condition_icon), id(clear_night_100));
-          else if (c == "cloudy") lv_img_set_src(id(wp_weather_condition_icon), id(cloudy_100));
-          else if (c == "exceptional") lv_img_set_src(id(wp_weather_condition_icon), id(exceptional_100));
-          else if (c == "fog") lv_img_set_src(id(wp_weather_condition_icon), id(fog_100));
-          else if (c == "hail") lv_img_set_src(id(wp_weather_condition_icon), id(hail_100));
-          else if (c == "lightning") lv_img_set_src(id(wp_weather_condition_icon), id(lightning_100));
-          else if (c == "lightning-rainy") lv_img_set_src(id(wp_weather_condition_icon), id(lightning_rainy_100));
-          else if (c == "partlycloudy") lv_img_set_src(id(wp_weather_condition_icon), id(partlycloudy_100));
-          else if (c == "pouring") lv_img_set_src(id(wp_weather_condition_icon), id(pouring_100));
-          else if (c == "rainy") lv_img_set_src(id(wp_weather_condition_icon), id(rainy_100));
-          else if (c == "snowy") lv_img_set_src(id(wp_weather_condition_icon), id(snowy_100));
-          else if (c == "snowy-rainy") lv_img_set_src(id(wp_weather_condition_icon), id(snowy_rainy_100));
-          else if (c == "sunny") lv_img_set_src(id(wp_weather_condition_icon), id(sunny_100));
-          else if (c == "windy") lv_img_set_src(id(wp_weather_condition_icon), id(windy_100));
-          else if (c == "unavailable") lv_img_set_src(id(wp_weather_condition_icon), id(unavailable_100));
-          else lv_img_set_src(id(wp_weather_condition_icon), id(unknown_100));
-          panel_theme::tint_weather_icon(id(wp_weather_condition_icon), c);
+          panel_theme::set_weather_icon(id(wp_weather_condition_icon), id(wp_weather_condition).state, 100);
 
   # Update weather page condition text label
   - id: update_wp_condition_label
@@ -314,128 +297,32 @@ script:
   - id: update_forecast_icon_0
     then:
       - lambda: |-
-          std::string c = id(forecast_condition_0);
-          if (c == "clear-night") lv_img_set_src(id(forecast_icon_0), id(clear_night_80));
-          else if (c == "cloudy") lv_img_set_src(id(forecast_icon_0), id(cloudy_80));
-          else if (c == "exceptional") lv_img_set_src(id(forecast_icon_0), id(exceptional_80));
-          else if (c == "fog") lv_img_set_src(id(forecast_icon_0), id(fog_80));
-          else if (c == "hail") lv_img_set_src(id(forecast_icon_0), id(hail_80));
-          else if (c == "lightning") lv_img_set_src(id(forecast_icon_0), id(lightning_80));
-          else if (c == "lightning-rainy") lv_img_set_src(id(forecast_icon_0), id(lightning_rainy_80));
-          else if (c == "partlycloudy") lv_img_set_src(id(forecast_icon_0), id(partlycloudy_80));
-          else if (c == "pouring") lv_img_set_src(id(forecast_icon_0), id(pouring_80));
-          else if (c == "rainy") lv_img_set_src(id(forecast_icon_0), id(rainy_80));
-          else if (c == "snowy") lv_img_set_src(id(forecast_icon_0), id(snowy_80));
-          else if (c == "snowy-rainy") lv_img_set_src(id(forecast_icon_0), id(snowy_rainy_80));
-          else if (c == "sunny") lv_img_set_src(id(forecast_icon_0), id(sunny_80));
-          else if (c == "windy") lv_img_set_src(id(forecast_icon_0), id(windy_80));
-          else lv_img_set_src(id(forecast_icon_0), id(unknown_80));
-          panel_theme::tint_weather_icon(id(forecast_icon_0), c);
+          panel_theme::set_weather_icon(id(forecast_icon_0), id(forecast_condition_0), 80);
 
   - id: update_forecast_icon_1
     then:
       - lambda: |-
-          std::string c = id(forecast_condition_1);
-          if (c == "clear-night") lv_img_set_src(id(forecast_icon_1), id(clear_night_80));
-          else if (c == "cloudy") lv_img_set_src(id(forecast_icon_1), id(cloudy_80));
-          else if (c == "exceptional") lv_img_set_src(id(forecast_icon_1), id(exceptional_80));
-          else if (c == "fog") lv_img_set_src(id(forecast_icon_1), id(fog_80));
-          else if (c == "hail") lv_img_set_src(id(forecast_icon_1), id(hail_80));
-          else if (c == "lightning") lv_img_set_src(id(forecast_icon_1), id(lightning_80));
-          else if (c == "lightning-rainy") lv_img_set_src(id(forecast_icon_1), id(lightning_rainy_80));
-          else if (c == "partlycloudy") lv_img_set_src(id(forecast_icon_1), id(partlycloudy_80));
-          else if (c == "pouring") lv_img_set_src(id(forecast_icon_1), id(pouring_80));
-          else if (c == "rainy") lv_img_set_src(id(forecast_icon_1), id(rainy_80));
-          else if (c == "snowy") lv_img_set_src(id(forecast_icon_1), id(snowy_80));
-          else if (c == "snowy-rainy") lv_img_set_src(id(forecast_icon_1), id(snowy_rainy_80));
-          else if (c == "sunny") lv_img_set_src(id(forecast_icon_1), id(sunny_80));
-          else if (c == "windy") lv_img_set_src(id(forecast_icon_1), id(windy_80));
-          else lv_img_set_src(id(forecast_icon_1), id(unknown_80));
-          panel_theme::tint_weather_icon(id(forecast_icon_1), c);
+          panel_theme::set_weather_icon(id(forecast_icon_1), id(forecast_condition_1), 80);
 
   - id: update_forecast_icon_2
     then:
       - lambda: |-
-          std::string c = id(forecast_condition_2);
-          if (c == "clear-night") lv_img_set_src(id(forecast_icon_2), id(clear_night_80));
-          else if (c == "cloudy") lv_img_set_src(id(forecast_icon_2), id(cloudy_80));
-          else if (c == "exceptional") lv_img_set_src(id(forecast_icon_2), id(exceptional_80));
-          else if (c == "fog") lv_img_set_src(id(forecast_icon_2), id(fog_80));
-          else if (c == "hail") lv_img_set_src(id(forecast_icon_2), id(hail_80));
-          else if (c == "lightning") lv_img_set_src(id(forecast_icon_2), id(lightning_80));
-          else if (c == "lightning-rainy") lv_img_set_src(id(forecast_icon_2), id(lightning_rainy_80));
-          else if (c == "partlycloudy") lv_img_set_src(id(forecast_icon_2), id(partlycloudy_80));
-          else if (c == "pouring") lv_img_set_src(id(forecast_icon_2), id(pouring_80));
-          else if (c == "rainy") lv_img_set_src(id(forecast_icon_2), id(rainy_80));
-          else if (c == "snowy") lv_img_set_src(id(forecast_icon_2), id(snowy_80));
-          else if (c == "snowy-rainy") lv_img_set_src(id(forecast_icon_2), id(snowy_rainy_80));
-          else if (c == "sunny") lv_img_set_src(id(forecast_icon_2), id(sunny_80));
-          else if (c == "windy") lv_img_set_src(id(forecast_icon_2), id(windy_80));
-          else lv_img_set_src(id(forecast_icon_2), id(unknown_80));
-          panel_theme::tint_weather_icon(id(forecast_icon_2), c);
+          panel_theme::set_weather_icon(id(forecast_icon_2), id(forecast_condition_2), 80);
 
   - id: update_forecast_icon_3
     then:
       - lambda: |-
-          std::string c = id(forecast_condition_3);
-          if (c == "clear-night") lv_img_set_src(id(forecast_icon_3), id(clear_night_80));
-          else if (c == "cloudy") lv_img_set_src(id(forecast_icon_3), id(cloudy_80));
-          else if (c == "exceptional") lv_img_set_src(id(forecast_icon_3), id(exceptional_80));
-          else if (c == "fog") lv_img_set_src(id(forecast_icon_3), id(fog_80));
-          else if (c == "hail") lv_img_set_src(id(forecast_icon_3), id(hail_80));
-          else if (c == "lightning") lv_img_set_src(id(forecast_icon_3), id(lightning_80));
-          else if (c == "lightning-rainy") lv_img_set_src(id(forecast_icon_3), id(lightning_rainy_80));
-          else if (c == "partlycloudy") lv_img_set_src(id(forecast_icon_3), id(partlycloudy_80));
-          else if (c == "pouring") lv_img_set_src(id(forecast_icon_3), id(pouring_80));
-          else if (c == "rainy") lv_img_set_src(id(forecast_icon_3), id(rainy_80));
-          else if (c == "snowy") lv_img_set_src(id(forecast_icon_3), id(snowy_80));
-          else if (c == "snowy-rainy") lv_img_set_src(id(forecast_icon_3), id(snowy_rainy_80));
-          else if (c == "sunny") lv_img_set_src(id(forecast_icon_3), id(sunny_80));
-          else if (c == "windy") lv_img_set_src(id(forecast_icon_3), id(windy_80));
-          else lv_img_set_src(id(forecast_icon_3), id(unknown_80));
-          panel_theme::tint_weather_icon(id(forecast_icon_3), c);
+          panel_theme::set_weather_icon(id(forecast_icon_3), id(forecast_condition_3), 80);
 
   - id: update_forecast_icon_4
     then:
       - lambda: |-
-          std::string c = id(forecast_condition_4);
-          if (c == "clear-night") lv_img_set_src(id(forecast_icon_4), id(clear_night_80));
-          else if (c == "cloudy") lv_img_set_src(id(forecast_icon_4), id(cloudy_80));
-          else if (c == "exceptional") lv_img_set_src(id(forecast_icon_4), id(exceptional_80));
-          else if (c == "fog") lv_img_set_src(id(forecast_icon_4), id(fog_80));
-          else if (c == "hail") lv_img_set_src(id(forecast_icon_4), id(hail_80));
-          else if (c == "lightning") lv_img_set_src(id(forecast_icon_4), id(lightning_80));
-          else if (c == "lightning-rainy") lv_img_set_src(id(forecast_icon_4), id(lightning_rainy_80));
-          else if (c == "partlycloudy") lv_img_set_src(id(forecast_icon_4), id(partlycloudy_80));
-          else if (c == "pouring") lv_img_set_src(id(forecast_icon_4), id(pouring_80));
-          else if (c == "rainy") lv_img_set_src(id(forecast_icon_4), id(rainy_80));
-          else if (c == "snowy") lv_img_set_src(id(forecast_icon_4), id(snowy_80));
-          else if (c == "snowy-rainy") lv_img_set_src(id(forecast_icon_4), id(snowy_rainy_80));
-          else if (c == "sunny") lv_img_set_src(id(forecast_icon_4), id(sunny_80));
-          else if (c == "windy") lv_img_set_src(id(forecast_icon_4), id(windy_80));
-          else lv_img_set_src(id(forecast_icon_4), id(unknown_80));
-          panel_theme::tint_weather_icon(id(forecast_icon_4), c);
+          panel_theme::set_weather_icon(id(forecast_icon_4), id(forecast_condition_4), 80);
 
   - id: update_forecast_icon_5
     then:
       - lambda: |-
-          std::string c = id(forecast_condition_5);
-          if (c == "clear-night") lv_img_set_src(id(forecast_icon_5), id(clear_night_80));
-          else if (c == "cloudy") lv_img_set_src(id(forecast_icon_5), id(cloudy_80));
-          else if (c == "exceptional") lv_img_set_src(id(forecast_icon_5), id(exceptional_80));
-          else if (c == "fog") lv_img_set_src(id(forecast_icon_5), id(fog_80));
-          else if (c == "hail") lv_img_set_src(id(forecast_icon_5), id(hail_80));
-          else if (c == "lightning") lv_img_set_src(id(forecast_icon_5), id(lightning_80));
-          else if (c == "lightning-rainy") lv_img_set_src(id(forecast_icon_5), id(lightning_rainy_80));
-          else if (c == "partlycloudy") lv_img_set_src(id(forecast_icon_5), id(partlycloudy_80));
-          else if (c == "pouring") lv_img_set_src(id(forecast_icon_5), id(pouring_80));
-          else if (c == "rainy") lv_img_set_src(id(forecast_icon_5), id(rainy_80));
-          else if (c == "snowy") lv_img_set_src(id(forecast_icon_5), id(snowy_80));
-          else if (c == "snowy-rainy") lv_img_set_src(id(forecast_icon_5), id(snowy_rainy_80));
-          else if (c == "sunny") lv_img_set_src(id(forecast_icon_5), id(sunny_80));
-          else if (c == "windy") lv_img_set_src(id(forecast_icon_5), id(windy_80));
-          else lv_img_set_src(id(forecast_icon_5), id(unknown_80));
-          panel_theme::tint_weather_icon(id(forecast_icon_5), c);
+          panel_theme::set_weather_icon(id(forecast_icon_5), id(forecast_condition_5), 80);
 
 # --- Hourly forecast fetch script ---
   - id: fetch_hourly_forecast
@@ -465,24 +352,9 @@ script:
                 auto data = response["response"];
                 ESP_LOGI("weather", "Hourly forecast data keys: %d", data.size());
 
-                // Icon setter - maps HA condition string to 40px icon
+                // Icon setter - themed 40px icon for an HA condition (theme_palette.h)
                 auto set_icon = [](lv_obj_t* img, const std::string& c) {
-                  if (c == "clear-night") lv_img_set_src(img, id(clear_night_40));
-                  else if (c == "cloudy") lv_img_set_src(img, id(cloudy_40));
-                  else if (c == "exceptional") lv_img_set_src(img, id(exceptional_40));
-                  else if (c == "fog") lv_img_set_src(img, id(fog_40));
-                  else if (c == "hail") lv_img_set_src(img, id(hail_40));
-                  else if (c == "lightning") lv_img_set_src(img, id(lightning_40));
-                  else if (c == "lightning-rainy") lv_img_set_src(img, id(lightning_rainy_40));
-                  else if (c == "partlycloudy") lv_img_set_src(img, id(partlycloudy_40));
-                  else if (c == "pouring") lv_img_set_src(img, id(pouring_40));
-                  else if (c == "rainy") lv_img_set_src(img, id(rainy_40));
-                  else if (c == "snowy") lv_img_set_src(img, id(snowy_40));
-                  else if (c == "snowy-rainy") lv_img_set_src(img, id(snowy_rainy_40));
-                  else if (c == "sunny") lv_img_set_src(img, id(sunny_40));
-                  else if (c == "windy") lv_img_set_src(img, id(windy_40));
-                  else lv_img_set_src(img, id(unknown_40));
-                  panel_theme::tint_weather_icon(img, c);
+                  panel_theme::set_weather_icon(img, c, 40);
                 };
 
                 lv_obj_t* time_labels[] = {
@@ -566,136 +438,3 @@ api:
           - delay: 5s
           - script.execute: fetch_weather_forecast
           - script.execute: fetch_hourly_forecast
-
-# --- 80px weather icons for forecast cards ---
-image:
-  - platform: file
-    defaults:
-      type: rgb565
-      transparency: alpha_channel
-      byte_order: little_endian
-    files:
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/nt_clear.svg
-        id: clear_night_80
-        resize: 80x80
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/cloudy.svg
-        id: cloudy_80
-        resize: 80x80
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/tstorms.svg
-        id: exceptional_80
-        resize: 80x80
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/fog.svg
-        id: fog_80
-        resize: 80x80
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/sleet.svg
-        id: hail_80
-        resize: 80x80
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/chancetstorms.svg
-        id: lightning_80
-        resize: 80x80
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/tstorms.svg
-        id: lightning_rainy_80
-        resize: 80x80
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/partlycloudy.svg
-        id: partlycloudy_80
-        resize: 80x80
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/rain.svg
-        id: pouring_80
-        resize: 80x80
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/chancerain.svg
-        id: rainy_80
-        resize: 80x80
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/snow.svg
-        id: snowy_80
-        resize: 80x80
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/chancesleet.svg
-        id: snowy_rainy_80
-        resize: 80x80
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/sunny.svg
-        id: sunny_80
-        resize: 80x80
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/windy.svg
-        id: windy_80
-        resize: 80x80
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/unknown.svg
-        id: unknown_80
-        resize: 80x80
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/circle-slash.svg
-        id: unavailable_80
-        resize: 80x80
-
-      # --- 40px weather icons for hourly forecast cards ---
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/nt_clear.svg
-        id: clear_night_40
-        resize: 40x40
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/cloudy.svg
-        id: cloudy_40
-        resize: 40x40
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/tstorms.svg
-        id: exceptional_40
-        resize: 40x40
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/fog.svg
-        id: fog_40
-        resize: 40x40
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/sleet.svg
-        id: hail_40
-        resize: 40x40
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/chancetstorms.svg
-        id: lightning_40
-        resize: 40x40
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/tstorms.svg
-        id: lightning_rainy_40
-        resize: 40x40
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/partlycloudy.svg
-        id: partlycloudy_40
-        resize: 40x40
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/rain.svg
-        id: pouring_40
-        resize: 40x40
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/chancerain.svg
-        id: rainy_40
-        resize: 40x40
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/snow.svg
-        id: snowy_40
-        resize: 40x40
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/chancesleet.svg
-        id: snowy_rainy_40
-        resize: 40x40
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/sunny.svg
-        id: sunny_40
-        resize: 40x40
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/windy.svg
-        id: windy_40
-        resize: 40x40
-
-      - file: esphome-modular-lvgl-buttons/weather_homeassistant/assets/images/unknown.svg
-        id: unknown_40
-        resize: 40x40

@@ -63,6 +63,8 @@ select:
     id: current_theme
     icon: mdi:theme-light-dark
     optimistic: true
+    # Remember the theme across reboots (saved to flash; see save_settings_soon)
+    restore_value: true
     options:
       - Dark
       - Light

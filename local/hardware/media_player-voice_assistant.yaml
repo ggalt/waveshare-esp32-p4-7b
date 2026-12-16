@@ -30,18 +30,21 @@ media_player:
           decibel_reduction: 20
           duration: 0.0s
     on_state:
-      if:
-        condition:
-          and:
-            - not:
-                voice_assistant.is_running:
-            - not:
-                media_player.is_announcing:
-        then:
-          - mixer_speaker.apply_ducking:
-              id: media_mixing_input
-              decibel_reduction: 0
-              duration: 1.0s
+      # Fires on volume/mute changes too; save them to flash promptly.
+      # save_settings_soon is defined in the root config.
+      - script.execute: save_settings_soon
+      - if:
+          condition:
+            and:
+              - not:
+                  voice_assistant.is_running:
+              - not:
+                  media_player.is_announcing:
+          then:
+            - mixer_speaker.apply_ducking:
+                id: media_mixing_input
+                decibel_reduction: 0
+                duration: 1.0s
     on_play:
       - logger.log: "Media player started playing, disabling microphone"
       - micro_wake_word.stop

@@ -104,6 +104,11 @@ globals:
   - id: lms_offline_state
     type: int
     initial_value: '0'
+  # Set once a status poll has succeeded (lms_volume holds the real volume);
+  # the root config's on_boot waits on it to undo a duck left by a restart.
+  - id: lms_status_received
+    type: bool
+    initial_value: 'false'
 
 interval:
   - interval: 3s
@@ -217,6 +222,7 @@ script:
                           // Update slider
                           lv_slider_set_value(id(lms_volume_slider), vol, LV_ANIM_ON);
                         }
+                        id(lms_status_received) = true;
 
                         // Shuffle & repeat
                         id(lms_shuffle_mode) = result["playlist shuffle"] | 0;

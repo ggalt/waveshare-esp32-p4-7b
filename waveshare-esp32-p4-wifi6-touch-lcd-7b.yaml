@@ -46,6 +46,26 @@ esphome:
       then:
         - component.update: player_mac_sensor
         - component.update: player_entity_sensor
+        # If the panel restarted while the music was ducked for a voice
+        # command, the LMS player is still at the duck level. Once the first
+        # LMS status poll succeeds, restore the saved pre-duck volume
+        # (lms_unduck_volume only does so if the volume is still ~10).
+        - wait_until:
+            condition:
+              lambda: 'return id(lms_status_received);'
+            timeout: 5min
+        - if:
+            condition:
+              lambda: 'return id(lms_is_ducked) && id(lms_status_received);'
+            then:
+              - if:
+                  condition:
+                    voice_assistant.is_running:
+                  then:
+                    - logger.log: "Ducked at boot, voice assistant running; its on_end will restore LMS volume"
+                  else:
+                    - logger.log: "LMS was left ducked by a restart; restoring volume"
+                    - script.execute: lms_unduck_volume
 
 # Overrides for the library's common/wifi.yaml (root config takes precedence)
 wifi:
@@ -74,13 +94,17 @@ logger:
     lvgl: info
   hardware_uart: USB_SERIAL_JTAG
 
-# LMS volume ducking — lower external music player while voice assistant is active
+# LMS volume ducking — lower external music player while voice assistant is active.
+# Both are kept in flash so a restart mid-interaction can still restore the
+# volume (see on_boot).
 globals:
   - id: lms_volume_pre_duck
     type: int
+    restore_value: true
     initial_value: '0'
   - id: lms_is_ducked
     type: bool
+    restore_value: true
     initial_value: 'false'
 
 # Time update script - called by backlight_time.yaml on sync and every minute
@@ -108,6 +132,18 @@ script:
   - id: on_theme_changed
     then:
       - script.execute: apply_theme_colors
+      - script.execute: save_settings_soon
+
+  # Settings (theme, speaker volume) are kept in flash, but ESPHome only
+  # writes pending changes every flash_write_interval (5 min), so a power
+  # cut or crash could lose a recent change. Write them a few seconds after
+  # they change instead. mode: restart debounces volume-slider drags, and
+  # sync() only writes values that actually differ from what's in flash.
+  - id: save_settings_soon
+    mode: restart
+    then:
+      - delay: 5s
+      - lambda: 'global_preferences->sync();'
 
   # Duck LMS music player volume when voice assistant activates
   - id: lms_duck_volume
@@ -122,6 +158,11 @@ script:
             - script.execute:
                 id: lms_set_volume
                 volume_level: 10
+            # Write the duck state to flash now, not in up to 5 min, so a
+            # crash during the interaction can't lose the pre-duck volume.
+            # The short delay lets the globals component stage the new values.
+            - delay: 200ms
+            - lambda: 'global_preferences->sync();'
 
   # Restore LMS music player volume after voice assistant finishes.
   # If a voice command changed the volume during the interaction (e.g.
@@ -135,6 +176,7 @@ script:
             lambda: 'return id(lms_is_ducked);'
           then:
             - lambda: 'id(lms_is_ducked) = false;'
+            - script.execute: save_settings_soon
             - if:
                 condition:
                   lambda: 'return id(lms_volume) <= 12;'

@@ -152,9 +152,14 @@ script:
           condition:
             lambda: 'return !id(lms_is_ducked);'
           then:
+            # Off the Music page LMS is only polled every ~30 s, so
+            # lms_volume can be stale. Read the real volume first.
+            - script.execute: lms_poll_status
+            - script.wait: lms_poll_status
             - lambda: |-
                 id(lms_volume_pre_duck) = id(lms_volume);
                 id(lms_is_ducked) = true;
+                id(lms_volume) = 10;
             - script.execute:
                 id: lms_set_volume
                 volume_level: 10
@@ -166,9 +171,9 @@ script:
 
   # Restore LMS music player volume after voice assistant finishes.
   # If a voice command changed the volume during the interaction (e.g.
-  # "set volume to 50"), the 3-second LMS poll will have updated
-  # lms_volume to the new value.  Only restore the pre-duck volume if
-  # the current volume is still near the duck level (10).
+  # "set volume to 50"), keep it: poll LMS now (the regular poll can be
+  # up to 30 s old off the Music page) and only restore the pre-duck
+  # volume if the current volume is still near the duck level (10).
   - id: lms_unduck_volume
     then:
       - if:
@@ -177,6 +182,8 @@ script:
           then:
             - lambda: 'id(lms_is_ducked) = false;'
             - script.execute: save_settings_soon
+            - script.execute: lms_poll_status
+            - script.wait: lms_poll_status
             - if:
                 condition:
                   lambda: 'return id(lms_volume) <= 12;'

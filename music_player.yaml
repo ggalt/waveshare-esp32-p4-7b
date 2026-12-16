@@ -286,11 +286,14 @@ script:
                           lv_label_set_text(id(lms_play_icon_label), "\U000F040A");  // mdi_play
                         }
 
-                        // Read active/inactive colors from centralized theme globals
-                        uint32_t ac = id(theme_active_icon_color);
-                        lv_color_t active_color = lv_color_make((ac >> 16) & 0xFF, (ac >> 8) & 0xFF, ac & 0xFF);
-                        uint32_t sc = id(theme_secondary_text_color);
-                        lv_color_t inactive_color = lv_color_make((sc >> 16) & 0xFF, (sc >> 8) & 0xFF, sc & 0xFF);
+                        // Active = icon on a filled pill, inactive = secondary-colored icon
+                        // (palette in theme_palette.h)
+                        lv_color_t active_color = panel_theme::col(panel_theme::pal().on_pill);
+                        lv_color_t inactive_color = panel_theme::col(panel_theme::pal().text2);
+                        lv_obj_set_style_bg_opa(id(lms_btn_shuffle),
+                            id(lms_shuffle_mode) > 0 ? LV_OPA_COVER : LV_OPA_TRANSP, LV_PART_MAIN);
+                        lv_obj_set_style_bg_opa(id(lms_btn_repeat),
+                            id(lms_repeat_mode) > 0 ? LV_OPA_COVER : LV_OPA_TRANSP, LV_PART_MAIN);
 
                         // Shuffle icon
                         if (id(lms_shuffle_mode) > 0) {

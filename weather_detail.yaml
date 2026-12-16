@@ -121,6 +121,7 @@ script:
           else if (c == "windy") lv_img_set_src(id(wp_weather_condition_icon), id(windy_100));
           else if (c == "unavailable") lv_img_set_src(id(wp_weather_condition_icon), id(unavailable_100));
           else lv_img_set_src(id(wp_weather_condition_icon), id(unknown_100));
+          panel_theme::tint_weather_icon(id(wp_weather_condition_icon), c);
 
   # Update weather page condition text label
   - id: update_wp_condition_label
@@ -228,9 +229,9 @@ script:
                     data["temp_lo_0"].as<std::string>().c_str());
 
             # Update hi/lo
-            - lvgl.label.update:
-                id: wp_hilo_label
-                text: !lambda 'return response["response"]["hilo"].as<std::string>();'
+            - lambda: |-
+                // High in the warm color, low in secondary (theme_palette.h)
+                panel_theme::set_hilo(id(wp_hilo_label), response["response"]["hilo"].as<std::string>());
 
             # Update Day 0
             - lvgl.label.update:
@@ -329,6 +330,7 @@ script:
           else if (c == "sunny") lv_img_set_src(id(forecast_icon_0), id(sunny_80));
           else if (c == "windy") lv_img_set_src(id(forecast_icon_0), id(windy_80));
           else lv_img_set_src(id(forecast_icon_0), id(unknown_80));
+          panel_theme::tint_weather_icon(id(forecast_icon_0), c);
 
   - id: update_forecast_icon_1
     then:
@@ -349,6 +351,7 @@ script:
           else if (c == "sunny") lv_img_set_src(id(forecast_icon_1), id(sunny_80));
           else if (c == "windy") lv_img_set_src(id(forecast_icon_1), id(windy_80));
           else lv_img_set_src(id(forecast_icon_1), id(unknown_80));
+          panel_theme::tint_weather_icon(id(forecast_icon_1), c);
 
   - id: update_forecast_icon_2
     then:
@@ -369,6 +372,7 @@ script:
           else if (c == "sunny") lv_img_set_src(id(forecast_icon_2), id(sunny_80));
           else if (c == "windy") lv_img_set_src(id(forecast_icon_2), id(windy_80));
           else lv_img_set_src(id(forecast_icon_2), id(unknown_80));
+          panel_theme::tint_weather_icon(id(forecast_icon_2), c);
 
   - id: update_forecast_icon_3
     then:
@@ -389,6 +393,7 @@ script:
           else if (c == "sunny") lv_img_set_src(id(forecast_icon_3), id(sunny_80));
           else if (c == "windy") lv_img_set_src(id(forecast_icon_3), id(windy_80));
           else lv_img_set_src(id(forecast_icon_3), id(unknown_80));
+          panel_theme::tint_weather_icon(id(forecast_icon_3), c);
 
   - id: update_forecast_icon_4
     then:
@@ -409,6 +414,7 @@ script:
           else if (c == "sunny") lv_img_set_src(id(forecast_icon_4), id(sunny_80));
           else if (c == "windy") lv_img_set_src(id(forecast_icon_4), id(windy_80));
           else lv_img_set_src(id(forecast_icon_4), id(unknown_80));
+          panel_theme::tint_weather_icon(id(forecast_icon_4), c);
 
   - id: update_forecast_icon_5
     then:
@@ -429,6 +435,7 @@ script:
           else if (c == "sunny") lv_img_set_src(id(forecast_icon_5), id(sunny_80));
           else if (c == "windy") lv_img_set_src(id(forecast_icon_5), id(windy_80));
           else lv_img_set_src(id(forecast_icon_5), id(unknown_80));
+          panel_theme::tint_weather_icon(id(forecast_icon_5), c);
 
 # --- Hourly forecast fetch script ---
   - id: fetch_hourly_forecast
@@ -475,6 +482,7 @@ script:
                   else if (c == "sunny") lv_img_set_src(img, id(sunny_40));
                   else if (c == "windy") lv_img_set_src(img, id(windy_40));
                   else lv_img_set_src(img, id(unknown_40));
+                  panel_theme::tint_weather_icon(img, c);
                 };
 
                 lv_obj_t* time_labels[] = {

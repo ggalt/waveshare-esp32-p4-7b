@@ -119,8 +119,7 @@ script:
           lv_obj_clean(id(album_search_list));
 
           // Read theme colors for dynamic items
-          uint32_t pc = id(theme_secondary_text_color);
-          lv_color_t num_color = lv_color_make((pc >> 16) & 0xFF, (pc >> 8) & 0xFF, pc & 0xFF);
+          lv_color_t num_color = panel_theme::col(panel_theme::pal().text2);
 
           auto& ids = id(album_search_ids);
           auto& names = id(album_search_names);

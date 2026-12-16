@@ -24,7 +24,7 @@ lvgl:
             x: 20
             y: 12
             text_font: nunito_36
-            styles: primary_text_style
+            styles: secondary_text_style
             text: ""
         # Temperature - top right corner
         - label:
@@ -33,7 +33,7 @@ lvgl:
             x: -20
             y: 12
             text_font: nunito_36
-            styles: primary_text_style
+            styles: secondary_text_style
             text: ""
         - obj:
             width: 100%
@@ -63,9 +63,9 @@ lvgl:
                         id: lms_art_container
                         width: 200
                         height: 200
-                        bg_color: 0x1A1A1A
+                        bg_color: 0x1D2024
                         bg_opa: COVER
-                        radius: 12
+                        radius: 20
                         scrollable: false
                         widgets:
                           # Placeholder icon (shown when no art available)
@@ -163,8 +163,9 @@ lvgl:
                     # Shuffle button
                     - button:
                         id: lms_btn_shuffle
-                        width: 48
-                        height: 48
+                        width: 56
+                        height: 56
+                        radius: 28
                         bg_opa: TRANSP
                         on_click:
                           - script.execute: lms_toggle_shuffle
@@ -193,17 +194,17 @@ lvgl:
                     # Play/Pause button
                     - button:
                         id: lms_btn_play
-                        width: 64
-                        height: 64
-                        radius: 32
-                        bg_color: white
+                        width: 80
+                        height: 80
+                        radius: 40
+                        bg_color: 0xA0CAFD
                         on_click:
                           - script.execute: lms_play_pause
                         widgets:
                           - label:
                               id: lms_play_icon_label
                               text_font: mdi_music_40
-                              text_color: black
+                              text_color: 0x003258
                               align: CENTER
                               text: $mdi_play
                     # Next button
@@ -224,8 +225,9 @@ lvgl:
                     # Repeat button
                     - button:
                         id: lms_btn_repeat
-                        width: 48
-                        height: 48
+                        width: 56
+                        height: 56
+                        radius: 28
                         bg_opa: TRANSP
                         on_click:
                           - script.execute: lms_toggle_repeat

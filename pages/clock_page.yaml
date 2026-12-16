@@ -90,11 +90,49 @@ lvgl:
                     - label:
                         id: ampm_label
                         text_font: clock_ampm_font_${clock_size}
-                        styles: primary_text_style
+                        styles: secondary_text_style
                         text: "AM"
                         pad_bottom: ${clock_ampm_pad_${clock_size}}
               - label:
                   id: date_label
                   text_font: nunito_36
-                  styles: primary_text_style
+                  styles: secondary_text_style
                   text: "Monday, January 01"
+        # Page indicator: Clock is page 1 of 3 (Clock, Weather, Music).
+        # Colors set by apply_palette (accent = this page, track = others).
+        - obj:
+            align: BOTTOM_MID
+            y: -18
+            width: SIZE_CONTENT
+            height: SIZE_CONTENT
+            clickable: false
+            layout:
+              type: FLEX
+              flex_flow: ROW
+              flex_align_cross: CENTER
+              pad_column: 10
+            widgets:
+              - obj:
+                  id: page_dot_0
+                  width: 24
+                  height: 8
+                  radius: 4
+                  bg_opa: COVER
+                  bg_color: 0xA0CAFD
+                  clickable: false
+              - obj:
+                  id: page_dot_1
+                  width: 8
+                  height: 8
+                  radius: 4
+                  bg_opa: COVER
+                  bg_color: 0x43474E
+                  clickable: false
+              - obj:
+                  id: page_dot_2
+                  width: 8
+                  height: 8
+                  radius: 4
+                  bg_opa: COVER
+                  bg_color: 0x43474E
+                  clickable: false

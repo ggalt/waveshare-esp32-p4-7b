@@ -8,12 +8,15 @@ text_sensor:
     entity_id: weather.forecast_home
     id: weather_condition
     on_value:
-      then: !include
-        file: esphome-modular-lvgl-buttons/weather_homeassistant/weather_icons_update.yaml
-        vars:
-          size: "100"
-          id: weather_condition_icon
-          input_id: weather_condition
+      - then: !include
+          file: esphome-modular-lvgl-buttons/weather_homeassistant/weather_icons_update.yaml
+          vars:
+            size: "100"
+            id: weather_condition_icon
+            input_id: weather_condition
+      # Tint the icon for its kind of weather (theme_palette.h)
+      - then:
+          - lambda: 'panel_theme::tint_weather_icon(id(weather_condition_icon), x);'
 
   - platform: homeassistant
     entity_id: weather.forecast_home
